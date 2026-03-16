@@ -1,0 +1,18 @@
+---
+- name: Lab Node configuration
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install essential packages
+     package:
+       name:
+         - vim
+         - wget
+         - curl
+         - net-tools
+         - bash-completion
+     state: present
+
+    - name: Set hostname correctly
+      hostname:
+        name: "{{ inventory_hostname }}"
